@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM Sensor &amp; Coding Coach — AI Hardware &amp; Programming Studio</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --bg-grad:
+        radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 94%, rgba(139, 92, 246, 0.10), transparent 42%),
+        #050a14;
+      --panel: rgba(15, 23, 42, 0.88);
+      --surface: #070e1d;
+      --border: rgba(148, 163, 184, 0.17);
+      --text: #f1f5f9;
+      --soft: #cbd5e1;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --violet: #a78bfa;
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    * { box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg-grad); background-attachment: fixed;
+      color: var(--text); min-height: 100vh; line-height: 1.5;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070d1b; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+    .app { max-width: 1480px; margin: 0 auto; padding: 20px 24px 74px; }
+    @media (max-width: 768px) { .app { padding: 14px 12px 54px; } }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.1rem; color: #fff;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.34);
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: 0.79rem; color: var(--muted); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; border: 1px solid rgba(148,163,184,0.24);
+      background: rgba(30,41,59,0.72); color: #cbd5e1; white-space: nowrap;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .pill.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+    .pill.ok .dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .pill.info { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    .pill.info .dot { background: var(--cyan); }
+    .pill.warn { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+    .pill.warn .dot { background: var(--amber); }
+    .pill.danger { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.5); }
+    .pill.danger .dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .pill.violet { background: rgba(167,139,250,0.16); color: #ddd6fe; border-color: rgba(167,139,250,0.45); }
+    .pill.violet .dot { background: var(--violet); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #0a1224; color: var(--soft);
+      padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.83rem;
+      cursor: pointer; transition: 0.18s;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+    .tab-btn.active { background: rgba(16,185,129,0.18); border-color: var(--emerald); color: #fff; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button.btn, a.btn, label.btn {
+      border: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; transition: 0.16s; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+    }
+    button.btn:hover, a.btn:hover, label.btn:hover { filter: brightness(1.09); transform: translateY(-1px); }
+    .btn-ok { background: var(--emerald); color: #022c22; }
+    .btn-cyan { background: var(--cyan); color: #082f49; }
+    .btn-warn { background: var(--amber); color: #271500; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-violet { background: var(--violet); color: #1e1b4b; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .section-block { margin-bottom: 22px; }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 10px; margin-bottom: 12px; padding-bottom: 7px; border-bottom: 1px solid rgba(148,163,184,0.14);
+    }
+    .eyebrow { font-size: 0.71rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: var(--emerald); }
+    .stitle { margin: 2px 0 0; font-size: 1.14rem; font-weight: 800; color: #f8fafc; }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .card-head h3 { margin: 0; font-size: 0.98rem; font-weight: 800; color: #f8fafc; }
+    .card-sub { font-size: 0.77rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    @media (max-width: 1120px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 580px) { .grid-4 { grid-template-columns: 1fr; } }
+
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 19px; position: relative; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
+    .kpi .kl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi .kv { font-size: 1.72rem; font-weight: 800; margin: 7px 0 3px; letter-spacing: -0.4px; }
+    .kpi .ks { font-size: 0.76rem; color: var(--soft); }
+
+    /* SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM Prototype Enclosure Box Showcase */
+    .proto-box {
+      background: linear-gradient(145deg, #0b1529, #060d1c);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      border-radius: 16px; padding: 16px 18px; position: relative; overflow: hidden;
+    }
+    .proto-box::after {
+      content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .proto-chassis {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 12px 0;
+    }
+    .hw-node {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.78rem;
+    }
+    .motto-box {
+      margin-top: 10px; padding: 10px 13px; border-radius: 11px;
+      background: rgba(16, 185, 129, 0.11); border: 1px solid rgba(16, 185, 129, 0.30);
+      font-size: 0.82rem; color: #a7f3d0; font-weight: 600;
+    }
+
+    /* Live I2C Virtual LCD Screen (Glowing Character Matrix) */
+    .lcd-bezel {
+      background: #0b1120; border: 3px solid #334155; border-radius: 14px;
+      padding: 12px 14px; box-shadow: inset 0 4px 18px rgba(0,0,0,0.75);
+    }
+    .lcd-glass {
+      background: linear-gradient(180deg, #064e3b 0%, #04392b 100%);
+      border: 2px solid #10b981; border-radius: 9px; padding: 14px 16px;
+      font-family: "Consolas", "Courier New", monospace;
+      color: #6ee7b7; text-shadow: 0 0 10px rgba(110, 231, 183, 0.65);
+      letter-spacing: 2.2px; font-size: 1.28rem; font-weight: 800; line-height: 1.55;
+      box-shadow: inset 0 0 24px rgba(16, 185, 129, 0.22);
+      min-height: 92px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .lcd-line { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+    .code-full-strip {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      background: #030712; border: 1px solid rgba(56,189,248,0.28);
+      font-family: "Consolas", "Courier New", monospace; font-size: 0.85rem; color: #7dd3fc;
+      overflow-x: auto; white-space: nowrap;
+    }
+
+    .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mp-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 7px 13px; border-radius: 9px; font-weight: 700; font-size: 0.79rem; cursor: pointer;
+    }
+    .mp-btn.active { background: linear-gradient(135deg, #059669, #0284c7); color: #fff; border-color: transparent; }
+
+    /* 8 Interactive Sensor Buttons */
+    .sim-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 1000px) { .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sim-btn {
+      text-align: left; padding: 11px 13px; border-radius: 12px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: 0.16s; display: flex; flex-direction: column; gap: 3px;
+    }
+    .sim-btn:hover { border-color: var(--cyan); transform: translateY(-2px); background: #0d1a33; }
+    .sim-btn.active { border-color: var(--amber); background: rgba(245,158,11,0.15); box-shadow: 0 0 14px rgba(245,158,11,0.20); }
+    .sim-btn .st { font-weight: 800; font-size: 0.84rem; }
+    .sim-btn .sd { font-size: 0.72rem; color: var(--muted); }
+
+    .prob-row { display: grid; grid-template-columns: 162px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 0.78rem; }
+    .bar-bg { height: 8px; background: #070d1b; border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fg { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.22s; }
+
+    canvas.graph {
+      width: 100%; height: 215px; display: block;
+      background: var(--surface); border: 1px solid rgba(148,163,184,0.13); border-radius: 12px;
+    }
+
+    .audio-drawer {
+      display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(7, 14, 29, 0.96); border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+    .audio-drawer.show { display: block; }
+
+    .chat-feed {
+      height: 245px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px;
+      padding: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 11px;
+    }
+    .msg { max-width: 85%; padding: 9px 13px; border-radius: 12px; font-size: 0.86rem; word-wrap: break-word; }
+    .msg.user { align-self: flex-end; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.35); color: #e0f2fe; }
+    .msg.assistant { align-self: flex-start; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35); color: #d1fae5; }
+    .msg .mm { font-size: 0.69rem; color: var(--muted); font-weight: 700; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 10px; }
+
+    .sensor-detail-box {
+      padding: 14px; border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .info-tag {
+      padding: 9px 12px; border-radius: 10px; margin-top: 8px; font-size: 0.83rem;
+    }
+    .tag-pros { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.32); color: #a7f3d0; }
+    .tag-cons { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.32); color: #fde68a; }
+    .tag-warn { background: rgba(239,68,68,0.13); border: 1px solid rgba(239,68,68,0.36); color: #fecaca; }
+
+    pre.code-block {
+      background: #020617; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 12px; overflow-x: auto; font-family: "Consolas", monospace;
+      font-size: 0.82rem; color: #7dd3fc; margin: 10px 0;
+    }
+
+    input[type="text"], input[type="password"], select, textarea {
+      background: var(--surface); border: 1px solid #334155; color: var(--text);
+      padding: 9px 12px; border-radius: 10px; font-size: 0.85rem; outline: none;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.8rem; font-weight: 700; color: var(--soft); display: flex; justify-content: space-between; }
+
+    .table-wrap { overflow-x: auto; max-height: 430px; overflow-y: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #091224; color: var(--cyan); font-weight: 700; position: sticky; top: 0; z-index: 2; }
+    tr:hover td { background: rgba(56,189,248,0.05); }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 960px) { .gallery { grid-template-columns: 1fr; } }
+    .img-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
+      padding: 13px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .img-card img { width: 100%; border-radius: 9px; background: #fff; cursor: zoom-in; border: 1px solid var(--border); }
+
+    #camVideo { width: 100%; max-height: 260px; border-radius: 12px; background: #020617; border: 1px solid var(--border); display: none; object-fit: cover; }
+
+    #lightbox {
+      position: fixed; inset: 0; background: rgba(3,7,18,0.92); z-index: 1000;
+      display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+    }
+    #lightbox.show { display: flex; }
+    #lightbox img { max-width: 95vw; max-height: 84vh; border-radius: 12px; background: #fff; }
+
+    #toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 999; display: none;
+      background: #0f172a; color: #f8fafc; border: 1px solid var(--emerald);
+      padding: 11px 16px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); font-size: 0.85rem; font-weight: 600;
+    }
+    #toast.show { display: block; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandBadge">NX</div>
+      <div>
+        <h1 id="brandTitle">SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM Sensor &amp; Coding Coach</h1>
+        <p id="netInfo">Gemini Live Voice &middot; Gemini Vision Sensor Scanner &middot; Live I2C LCD Code Teacher &middot; Sub-0.3ms Edge AI</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="wsPill"><span class="dot"></span>Connecting...</span>
+      <span class="pill ok" id="latPill"><span class="dot"></span>Response: -- ms</span>
+      <span class="pill violet" id="rankPill"><span class="dot"></span>Rank: A1</span>
+      <span class="pill info" id="voicePill"><span class="dot"></span>Voice: Standby</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION & EXPORT TOOLBAR -->
+  <div class="toolbar">
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="live" onclick="openTab('live')">Live Studio &amp; LCD</button>
+      <button class="tab-btn" data-tab="vision" onclick="openTab('vision')">Vision Scanner &amp; Sensors (<span id="senCountBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="curriculum" onclick="openTab('curriculum')">Curriculum &amp; Code Logs</button>
+      <button class="tab-btn" data-tab="manual" onclick="openTab('manual')">Manual Signal Lab</button>
+      <button class="tab-btn" data-tab="results" onclick="openTab('results')">AI Results &amp; Confusion Matrix</button>
+    </nav>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="toggleAudioDrawer()">Audio Switch</button>
+      <button class="btn btn-cyan" onclick="openTab('results')">Model Acc (<span id="topAccTag">--%</span>)</button>
+      <button class="btn btn-ok" onclick="downloadExcel()">Excel (.xlsx)</button>
+      <button class="btn btn-violet" onclick="downloadPdf()">PDF Report</button>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 1: LIVE STUDIO, PROTOTYPE BOX, VIRTUAL LCD, VOICE & 8-STATE AI     -->
+  <!-- ====================================================================== -->
+  <section id="tab-live" class="tab-panel active">
+
+    <!-- HERO ROW: SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM PROTOTYPE BOX + LIVE VIRTUAL I2C LCD -->
+    <div class="section-block grid-2">
+
+      <!-- Prototype Enclosure Box Card -->
+      <div class="proto-box">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h3>SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM Prototype Hardware Box (Raspberry Pi)</h3>
+            <div class="card-sub">Live connected hardware status, AI results &amp; speed on home screen</div>
+          </div>
+          <span class="pill ok" id="protoStatusPill"><span class="dot"></span>SYSTEM READY</span>
+        </div>
+
+        <div class="proto-chassis">
+          <div class="hw-node"><span>I2C LCD (16x2)</span><span class="pill info" id="hwLcdPill" style="padding:2px 8px;font-size:0.7rem;"><span class="dot"></span>Virtual</span></div>
+          <div class="hw-node"><span>Vision Camera</span><span class="pill ok" id="hwCamPill" style="padding:2px 8px;font-size:0.7rem;"><span class="dot"></span>Ready</span></div>
+          <div class="hw-node"><span>USB Mic / Audio</span><span class="pill info" id="hwMicPill" style="padding:2px 8px;font-size:0.7rem;"><span class="dot"></span>Checking</span></div>
+          <div class="hw-node"><span>Bluetooth / Spk</span><span class="pill info" id="hwSpkPill" style="padding:2px 8px;font-size:0.7rem;"><span class="dot"></span>Checking</span></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <span class="pill ok" id="homeAccPill"><span class="dot"></span>8-Class AI Acc: --%</span>
+          <span class="pill info" id="homeRespPill"><span class="dot"></span>Response Time: -- ms</span>
+          <span class="pill violet" id="homeI2cPill"><span class="dot"></span>I2C Bus: Scanning</span>
+        </div>
+
+        <div class="motto-box" id="mottoBox">
+          &#10024; "Every line of code you understand slowly today builds the engineer you become tomorrow — keep building!"
+        </div>
+      </div>
+
+      <!-- Live Virtual I2C LCD Display (Mirrors Physical Pi LCD!) -->
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px;">
+          <div>
+            <h3>Live I2C LCD Code Display (Line-by-Line Teacher)</h3>
+            <div class="card-sub" id="lcdMetaSub">Mirrors physical 16x2 I2C LCD &middot; Say "Repeat / عيد" anytime</div>
+          </div>
+          <span class="pill ok" id="lcdPlayPill"><span class="dot"></span>Line 1/1</span>
+        </div>
+
+        <div class="lcd-bezel">
+          <div class="lcd-glass">
+            <div class="lcd-line" id="lcdLine1">SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM COACH </div>
+            <div class="lcd-line" id="lcdLine2">Ready to Code!  </div>
+          </div>
+        </div>
+
+        <div class="code-full-strip" id="lcdFullLine"># Select a lesson or scan a sensor to step through code line-by-line!</div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:11px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn btn-ghost" style="padding:6px 10px;" onclick="sendCmd('lcd_prev')">&#9664; Prev</button>
+            <button class="btn btn-warn" style="padding:6px 11px;" onclick="sendCmd('lcd_repeat')">&#8635; Repeat (عيد)</button>
+            <button class="btn btn-cyan" style="padding:6px 11px;" onclick="sendCmd('lcd_next')">Next &#9654;</button>
+            <button class="btn btn-ok" style="padding:6px 11px;" id="lcdToggleBtn" onclick="toggleLcdPlay()">Auto-Step</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--muted);">
+            <span>Pace:</span>
+            <select id="lcdPaceSel" onchange="setLcdPace(this.value)" style="padding:4px 8px;font-size:0.75rem;">
+              <option value="2.0">2.0s</option>
+              <option value="3.2" selected>3.2s (Calm)</option>
+              <option value="5.0">5.0s (Slow)</option>
+              <option value="7.0">7.0s (Deep)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE, LANGUAGE & PROACTIVE MENTOR BAR -->
+    <div class="section-block card" style="padding:14px 18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <div>
+            <div style="font-size:0.71rem;color:var(--muted);font-weight:700;margin-bottom:4px;">COACHING MODE</div>
+            <div class="mode-pills">
+              <button class="mp-btn active" id="mp-combined" onclick="switchMode('combined')">Combined (Sensors + Code)</button>
+              <button class="mp-btn" id="mp-sensors" onclick="switchMode('sensors')">Sensors Focus</button>
+              <button class="mp-btn" id="mp-coding" onclick="switchMode('coding')">Coding Focus</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.71rem;color:var(--muted);font-weight:700;margin-bottom:4px;">PROGRAMMING LANGUAGE</div>
+            <select id="selProgLang" onchange="saveProgLang()" style="padding:7px 12px;font-size:0.82rem;font-weight:700;">
+              <option>Python</option><option>C++</option><option>Arduino</option><option>MicroPython</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ok" onclick="sendCmd('proactive_continue')">&#9654; Continue Last Lesson</button>
+          <button class="btn btn-cyan" onclick="sendCmd('proactive_quiz')">&#127897; Voice Quiz on Lesson</button>
+          <button class="btn btn-violet" onclick="openTab('vision')">&#128247; Scan Sensor (Vision)</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Web Audio Switcher -->
+      <div class="audio-drawer" id="audioDrawer">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div style="font-size:0.82rem;font-weight:800;color:var(--cyan);">PipeWire / PulseAudio Default Device Switcher</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="audioSinkSel" style="max-width:280px;padding:6px 10px;font-size:0.78rem;"></select>
+            <select id="audioSrcSel" style="max-width:280px;padding:6px 10px;font-size:0.78rem;"></select>
+            <button class="btn btn-ghost" style="padding:6px 10px;font-size:0.76rem;" onclick="refreshAudioDevices()">Refresh</button>
+            <button class="btn btn-ok" style="padding:6px 12px;font-size:0.76rem;" onclick="applyDefaultAudio()">Set Default &amp; Beep</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 SLEEK KPI CARDS -->
+    <div class="section-block grid-4">
+      <div class="kpi">
+        <div class="kl">Detected Sensor / Signal Class</div>
+        <div class="kv" id="kpiSensor" style="color:var(--cyan);font-size:1.36rem;">DHT22</div>
+        <div class="ks" id="kpiSensorSub">1-Wire Digital | Conf: 100%</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Edge AI Response Time</div>
+        <div class="kv" id="kpiSpeed" style="color:var(--emerald);">0.08 ms</div>
+        <div class="ks" id="kpiSpeedSub">Compiled Fast-Forest (&lt;0.3 ms target)</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Electrical Signal &amp; SNR</div>
+        <div class="kv" id="kpiElec" style="color:var(--amber);">3.30 V</div>
+        <div class="ks" id="kpiElecSub">I: 2.0 mA | Noise: 8 mV | SNR: 42 dB</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Student Engineering Rank</div>
+        <div class="kv" id="kpiRank" style="color:var(--violet);">A1 (0%)</div>
+        <div class="ks" id="kpiRankSub">Active: Intro &amp; Why Python?</div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE 8-CLASS SENSOR & FAULT SIMULATOR -->
+    <div class="section-block card">
+      <div class="card-head">
+        <div>
+          <h3>Interactive Sensor Signal &amp; Wiring Fault Simulator (8 Classes)</h3>
+          <div class="card-sub">Click any sensor to test the trained Edge AI model, inspect pros/cons/warnings &amp; load its code line-by-line on the LCD</div>
+        </div>
+        <button class="btn btn-ok" onclick="sendCmd('stop_simulation')">Live Auto Mode</button>
+      </div>
+      <div class="sim-grid" id="simGrid"></div>
+    </div>
+
+    <!-- LIVE PROBABILITY BARS + ACTIVE SENSOR PROS/CONS/WARNINGS + GRAPH -->
+    <div class="section-block grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Live 8-Class Fast-Forest Probabilities</h3>
+            <div class="card-sub">Real-time compiled Random Forest sensor classification</div>
+          </div>
+          <span class="pill info" id="confPill"><span class="dot"></span>Conf: 100%</span>
+        </div>
+        <div id="probBars"></div>
+        <canvas class="graph" id="gSignal" style="margin-top:12px;height:165px;"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 id="activeInfoTitle">DHT22 Temp &amp; Humidity — Engineering Guide</h3>
+            <div class="card-sub" id="activeInfoProto">Protocol: 1-Wire Digital</div>
+          </div>
+          <button class="btn btn-cyan" style="padding:6px 11px;font-size:0.76rem;" onclick="loadActiveCodeToLcd()">Send Code to LCD</button>
+        </div>
+        <div class="info-tag tag-pros"><strong>Pros (المميزات):</strong> <span id="activePros">--</span></div>
+        <div class="info-tag tag-cons"><strong>Cons (العيوب):</strong> <span id="activeCons">--</span></div>
+        <div class="info-tag tag-warn"><strong>Safety &amp; Wiring Warnings (التحذيرات):</strong> <span id="activeWarn">--</span></div>
+        <pre class="code-block" id="activeCodeBox"></pre>
+      </div>
+    </div>
+
+    <!-- GEMINI LIVE VOICE COACH STUDIO -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Gemini Live Real-Time Coding &amp; Sensor Voice Coach</h3>
+          <div class="card-sub">Real-time speech + Standby wake mode (Wake words: <strong>Coding Coach, Sensor Coach, SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM</strong>)</div>
+        </div>
+        <div class="actions">
+          <input type="password" id="apiKeyInput" placeholder="GEMINI_API_KEY (optional)" style="width:200px;padding:7px 10px;font-size:0.78rem;" />
+          <button class="btn btn-warn" onclick="saveApiKey()">Save Key</button>
+          <button class="btn btn-ok" onclick="sendCmd('wake_voice')">Live Voice</button>
+          <button class="btn btn-ghost" onclick="sendCmd('sleep_voice')">Standby</button>
+          <button class="btn btn-danger" id="muteBtn" onclick="sendCmd('toggle_mute')">Mic Muted</button>
+        </div>
+      </div>
+      <div class="chat-feed" id="chatFeed">
+        <div class="msg assistant">
+          <div class="mm"><span>SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM Coach</span><span>Ready</span></div>
+          Welcome! Click <strong>Continue Last Lesson</strong>, <strong>Voice Quiz</strong>, scan a sensor with <strong>Gemini Vision</strong>, or talk live!
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <input type="text" id="chatInput" style="flex:1;" placeholder="Ask Coach (e.g., 'اشرحلي الفاريابلز في بايثون واعرضها على LCD' or 'إيه عيوب الـ HC-SR04؟')..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn btn-cyan" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 2: GEMINI VISION SENSOR SCANNER (MOBILE / PI CAM / UPLOAD) & CATALOG -->
+  <!-- ====================================================================== -->
+  <section id="tab-vision" class="tab-panel">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Gemini Vision Hardware Intelligence</div>
+        <h2 class="stitle">Scan Any Sensor (Mobile/Laptop Camera, Pi Camera, or Upload) &amp; Saved Sensor Catalog</h2>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <!-- 3-Source Capture Card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Capture or Upload Sensor Photo</h3>
+            <div class="card-sub">Gemini Vision identifies the sensor, pinout, pros, cons, safety warnings &amp; starter code</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button class="btn btn-ok" onclick="startBrowserCamera()">&#128247; Open Mobile/Laptop Cam</button>
+          <button class="btn btn-cyan" id="snapBtn" style="display:none;" onclick="snapBrowserCamera()">&#9889; Snap &amp; Identify</button>
+          <button class="btn btn-violet" onclick="capturePiCamera()">&#129302; Capture from Pi Camera</button>
+          <label class="btn btn-warn">
+            &#128194; Upload Image
+            <input type="file" accept="image/*" style="display:none;" onchange="uploadSensorFile(this.files[0])" />
+          </label>
+        </div>
+
+        <video id="camVideo" autoplay playsinline></video>
+        <canvas id="camCanvas" style="display:none;"></canvas>
+        <div id="visionStatus" style="margin-top:10px;font-size:0.84rem;color:var(--cyan);font-weight:600;">
+          Choose Mobile/Laptop Camera, Raspberry Pi Camera, or Upload a photo of any electronic sensor.
+        </div>
+      </div>
+
+      <!-- Vision Result Detail Card -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 id="visName">Identified Sensor Details</h3>
+            <div class="card-sub" id="visMeta">Scan a sensor or click any item from your catalog below</div>
+          </div>
+          <button class="btn btn-ok" id="visLcdBtn" style="display:none;" onclick="sendVisionCodeToLcd()">Display Code on LCD</button>
+        </div>
+        <div id="visBody" class="sensor-detail-box" style="color:var(--muted);font-size:0.85rem;">
+          When you scan a sensor with Gemini Vision, its working principle, pinout, <strong>Pros (المميزات)</strong>, <strong>Cons (العيوب)</strong>, <strong>Safety Warnings (التحذيرات)</strong>, and starter code in your chosen language will appear here and save automatically to SQLite memory.
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Learned Sensors Catalog -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Saved Learned Sensors Catalog (Persistent Memory)</h3>
+          <div class="card-sub">Ask the Voice Coach anytime about any sensor below — it remembers all pros, cons &amp; warnings!</div>
+        </div>
+        <input type="text" id="sensorSearch" placeholder="Filter sensors..." oninput="renderSensorsCatalog()" style="width:220px;padding:7px 10px;font-size:0.8rem;" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sensor Name</th><th>Category</th><th>Protocol</th><th>Voltage</th><th>Studied</th><th>Actions</th></tr></thead>
+          <tbody id="sensorsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 3: CURRICULUM PROGRESS (A1..C1) & LANGUAGE-TAGGED CODE LOGS        -->
+  <!-- ====================================================================== -->
+  <section id="tab-curriculum" class="tab-panel">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Structured Programming Mastery</div>
+        <h2 class="stitle">Multi-Language Curriculum (A1 &rarr; C1), Code Snippets by Language &amp; Learning Memory</h2>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ok" onclick="downloadExcel()">Export Excel (.xlsx)</button>
+        <button class="btn btn-violet" onclick="downloadPdf()">Export PDF (.pdf)</button>
+      </div>
+    </div>
+
+    <!-- Per-Language Progress Cards -->
+    <div class="grid-4" id="langProgressGrid" style="margin-bottom:20px;"></div>
+
+    <!-- Interactive Lessons List for Selected Language -->
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 id="currLangTitle">Python Curriculum Roadmap</h3>
+            <div class="card-sub">Mark progress or ask Coach to teach any lesson slowly on the LCD</div>
+          </div>
+          <select id="currLangPicker" onchange="renderCurriculumLessons()" style="padding:6px 10px;font-size:0.8rem;">
+            <option>Python</option><option>C++</option><option>Arduino</option><option>MicroPython</option>
+          </select>
+        </div>
+        <div class="table-wrap" style="max-height:360px;">
+          <table>
+            <thead><tr><th>Level</th><th>Lesson</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="currLessonsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Language-Tagged Code Snippets Taught / Displayed on Pi -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Code Snippets Log (Tagged by Language)</h3>
+            <div class="card-sub">Every code block sent to the Raspberry Pi LCD is logged with its exact language</div>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:360px;">
+          <table>
+            <thead><tr><th>Time</th><th>Language</th><th>Topic / Sensor</th><th>First Line</th><th>LCD</th></tr></thead>
+            <tbody id="codeLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Conversation & Quiz Memory -->
+    <div class="card">
+      <div class="card-head"><h3>Persistent Voice &amp; Quiz Memory Archive</h3></div>
+      <div class="table-wrap" style="max-height:280px;">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Lang / Mode</th><th>Role</th><th>Transcript</th></tr></thead>
+          <tbody id="memMsgBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 4: MANUAL SENSOR SIGNAL LAB (DRY-RUN & LIVE INJECT)                -->
+  <!-- ====================================================================== -->
+  <section id="tab-manual" class="tab-panel">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Edge AI Diagnostic Bench</div>
+        <h2 class="stitle">Manual Sensor Electrical Signal Lab — Dry-Run or Live Inject</h2>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Custom Sensor Electrical Parameters</h3></div>
+        <div class="grid-2" style="gap:11px;">
+          <div class="field"><label><span>Voltage (V)</span><strong id="lV">3.30</strong></label><input type="range" id="mV" min="0.5" max="5.4" step="0.05" value="3.30" oninput="syncM('V', this.value)" /></div>
+          <div class="field"><label><span>Current (mA)</span><strong id="lC">4.2</strong></label><input type="range" id="mC" min="0.1" max="300" step="0.5" value="4.2" oninput="syncM('C', this.value)" /></div>
+          <div class="field"><label><span>Signal Freq (Hz)</span><strong id="lF">60</strong></label><input type="range" id="mF" min="0.1" max="180" step="0.5" value="60" oninput="syncM('F', this.value)" /></div>
+          <div class="field"><label><span>Noise RMS (mV)</span><strong id="lN">10</strong></label><input type="range" id="mN" min="1" max="240" step="1" value="10" oninput="syncM('N', this.value)" /></div>
+          <div class="field"><label><span>Duty Cycle (%)</span><strong id="lD">50</strong></label><input type="range" id="mD" min="0" max="100" step="1" value="50" oninput="syncM('D', this.value)" /></div>
+          <div class="field"><label><span>I2C Pull-Up OK (0/1)</span><strong id="lI">1</strong></label><input type="range" id="mI" min="0" max="1" step="1" value="1" oninput="syncM('I', this.value)" /></div>
+          <div class="field"><label><span>Response Time (ms)</span><strong id="lR">15</strong></label><input type="range" id="mR" min="5" max="4500" step="5" value="15" oninput="syncM('R', this.value)" /></div>
+          <div class="field"><label><span>Temp Drift (°C)</span><strong id="lT">0.8</strong></label><input type="range" id="mT" min="0.1" max="40" step="0.2" value="0.8" oninput="syncM('T', this.value)" /></div>
+          <div class="field" style="grid-column:1 / -1;"><label><span>Signal-to-Noise Ratio SNR (dB)</span><strong id="lS">42</strong></label><input type="range" id="mS" min="2" max="58" step="1" value="42" oninput="syncM('S', this.value)" /></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px;">
+          <button class="btn btn-ghost" onclick="preset(3.3,1.8,1.0,8,50,0,2000,0.4,41)">DHT22</button>
+          <button class="btn btn-ghost" onclick="preset(5.0,15,30,15,12,0,40,0.8,35)">HC-SR04</button>
+          <button class="btn btn-ghost" onclick="preset(3.3,4.2,75,9,50,1,15,0.8,44)">MPU6050</button>
+          <button class="btn btn-ghost" onclick="preset(3.3,28,70,18,50,1,18,1.2,32)">MAX30102</button>
+          <button class="btn btn-ghost" onclick="preset(5.0,145,1.5,24,70,0,500,15,28)">MQ-135</button>
+          <button class="btn btn-ghost" onclick="preset(5.0,0.3,0.5,6,15,0,120,0.5,45)">PIR</button>
+          <button class="btn btn-ghost" onclick="preset(5.0,160,50,30,7.5,0,25,2.5,31)">Servo</button>
+          <button class="btn btn-danger" onclick="preset(1.6,260,120,175,88,0,3600,28,8)">Wiring Fault</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-cyan" onclick="manualEval()">Evaluate AI (Dry-Run)</button>
+          <button class="btn btn-danger" onclick="manualInject()">Inject Live</button>
+          <button class="btn btn-ok" onclick="sendCmd('stop_simulation')">Stop Injection</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Fast-Forest AI Diagnostic Result</h3><div class="card-sub">Instant compiled bytecode inference</div></div>
+          <span class="pill info" id="manPill"><span class="dot"></span>Awaiting Test</span>
+        </div>
+        <div id="manualOut" style="font-size:0.88rem;color:var(--soft);">
+          Select a sensor preset or adjust the sliders on the left, then click <strong>Evaluate AI (Dry-Run)</strong> to inspect predicted sensor class, response time (ms), probabilities, and wiring guidance.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- TAB 5: AI RESULTS, CONFUSION MATRICES & 9 HIGH-DPI PUBLICATION CHARTS  -->
+  <!-- ====================================================================== -->
+  <section id="tab-results" class="tab-panel">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Edge Machine Learning Verification</div>
+        <h2 class="stitle">8-Class Sensor AI Results, Confusion Matrices, Edge Latency &amp; 9-Chart Gallery</h2>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ok" onclick="downloadExcel()">Download Excel (.xlsx)</button>
+        <button class="btn btn-violet" onclick="downloadPdf()">Download PDF (.pdf)</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi"><div class="kl">8-Class Test Accuracy</div><div class="kv" id="resAcc" style="color:var(--emerald);">--%</div><div class="ks" id="resTestRows">Held-out sensor benchmark</div></div>
+      <div class="kpi"><div class="kl">Macro F1 / ROC-AUC</div><div class="kv" id="resF1" style="color:var(--cyan);">--</div><div class="ks" id="resAuc">ROC-AUC: --</div></div>
+      <div class="kpi"><div class="kl">Edge Response Time (Fast-Forest)</div><div class="kv" id="resLatency" style="color:var(--amber);">-- ms</div><div class="ks" id="resLatSub">Sub-0.3 ms compiled bytecode</div></div>
+      <div class="kpi"><div class="kl">Binary Fault Acc (Healthy vs Fault)</div><div class="kv" id="resBinAcc" style="color:var(--violet);">--%</div><div class="ks" id="resBrier">Brier Score: --</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <div class="card-head">
+          <h3>8-Class Sensor Confusion Matrix</h3>
+          <a class="btn btn-ghost" href="/reports/confusion_matrix_8class.csv?download=1">Download CSV</a>
+        </div>
+        <div class="table-wrap" id="cm8Container"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Binary Fault Confusion Matrix</h3>
+          <a class="btn btn-ghost" href="/reports/confusion_matrix_binary.csv?download=1">Download CSV</a>
+        </div>
+        <div class="table-wrap" id="cm2Container" style="margin-bottom:14px;"></div>
+        <div class="card-head">
+          <h3>Per-Class Precision, Recall &amp; F1-Score</h3>
+          <a class="btn btn-ghost" href="/reports/classification_report.csv?download=1">Download CSV</a>
+        </div>
+        <div class="table-wrap" id="crContainer" style="max-height:250px;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div class="card-head">
+        <div><h3>All Downloadable Report Artifacts</h3><div class="card-sub">Every PNG chart, Confusion Matrix CSV, Classification Report &amp; Metrics JSON from reports/</div></div>
+      </div>
+      <div id="reportFilesList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Publication Chart Gallery (9 High-DPI Plots)</div>
+        <h2 class="stitle">Feature Profiles, Operating Ranges, Confusion Matrices, ROC, Feature Importance &amp; Edge Latency</h2>
+      </div>
+    </div>
+    <div class="gallery" id="reportsGallery"></div>
+  </section>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="Chart Zoom" />
+  <div id="lightboxCap" style="margin-top:10px;color:#e2e8f0;font-weight:700;"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+  const host = window.location.hostname || "127.0.0.1";
+  const httpPort = window.location.port || "8080";
+  const wsPort = "8765";
+  var apiBase = () => window.location.origin;
+
+  let ws = null, retryTimer = null, reportsData = {}, memoryData = {}, lastTelemetry = null, lastVisionSensor = null;
+  let camStream = null;
+  const N_PTS = 55;
+  const hist = { snr: Array(N_PTS).fill(42), noise: Array(N_PTS).fill(10), volt: Array(N_PTS).fill(3.3) };
+  const pushV = (a, v) => { a.push(Number(v) || 0); if (a.length > N_PTS) a.shift(); };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  const mottos = [
+    "Every line of code you understand slowly today builds the engineer you become tomorrow — keep building!",
+    "Real engineers don't memorize code — they understand every wire, signal, and line of logic!",
+    "One sensor, one lesson, one clear line on the LCD at a time. You've got this!",
+    "From A1 fundamentals to C1 Embedded Architect — every single session moves you forward!"
+  ];
+  let mottoIdx = 0;
+  setInterval(() => {
+    mottoIdx = (mottoIdx + 1) % mottos.length;
+    const el = document.getElementById("mottoBox");
+    if (el) el.innerHTML = `&#10024; "${mottos[mottoIdx]}"`;
+  }, 9000);
+
+  const showToast = msg => {
+    if (!msg) return;
+    const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 3600);
+  };
+  const setPill = (id, cls, txt) => {
+    const el = document.getElementById(id); if (!el) return;
+    el.className = "pill " + (cls || ""); el.innerHTML = `<span class="dot"></span>${esc(txt)}`;
+  };
+  const postJSON = (p, b) => fetch(apiBase() + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
+  const sendCmd = (action, extra = {}) => (ws && ws.readyState === WebSocket.OPEN) ? ws.send(JSON.stringify({ action, ...extra })) : postJSON("/api/command", { action, ...extra }).then(r => { if (window._cloudPollOnce) setTimeout(window._cloudPollOnce, 120); return r; });
+
+  function openTab(name) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + name).classList.add("active");
+    document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add("active");
+    if (name === "live") drawSignalGraph();
+    if (name === "vision") renderSensorsCatalog();
+    if (name === "curriculum") renderCurriculumTab();
+    if (name === "results") renderReports();
+  }
+
+  function toggleAudioDrawer() {
+    const dr = document.getElementById("audioDrawer");
+    dr.classList.toggle("show");
+    if (dr.classList.contains("show")) refreshAudioDevices();
+  }
+  async function refreshAudioDevices() {
+    try {
+      const j = await fetch(apiBase() + "/api/audio/devices").then(r => r.json());
+      const sSel = document.getElementById("audioSinkSel"), mSel = document.getElementById("audioSrcSel");
+      sSel.innerHTML = (j.sinks || []).map(x => `<option value="${esc(x)}" ${x === j.default_sink ? "selected" : ""}>Speaker: ${esc(x)}</option>`).join("") || `<option value="">No PipeWire sinks</option>`;
+      mSel.innerHTML = (j.sources || []).map(x => `<option value="${esc(x)}" ${x === j.default_source ? "selected" : ""}>Mic: ${esc(x)}</option>`).join("") || `<option value="">No PipeWire mics</option>`;
+    } catch (_) {}
+  }
+  async function applyDefaultAudio() {
+    const r = await postJSON("/api/audio/default", { sink: document.getElementById("audioSinkSel")?.value || "", source: document.getElementById("audioSrcSel")?.value || "", test_beep: true });
+    showToast(r.ok ? "Default Speaker & Mic updated!" : ("Audio error: " + r.error));
+    refreshAudioDevices();
+  }
+
+  // ---- LCD Live Mirror ----
+  let lcdAuto = false;
+  function updateLcdUI(lcd) {
+    if (!lcd) return;
+    lcdAuto = Boolean(lcd.auto_play);
+    document.getElementById("lcdLine1").textContent = (lcd.line1 || "").padEnd(16, " ");
+    document.getElementById("lcdLine2").textContent = (lcd.line2 || "").padEnd(16, " ");
+    document.getElementById("lcdFullLine").textContent = lcd.current_full_line || lcd.line2 || "";
+    const tot = lcd.total_lines || 1, cur = (lcd.line_index || 0) + 1;
+    setPill("lcdPlayPill", lcdAuto ? "ok" : "info", `${lcd.code_lang || "Code"} · Line ${cur}/${tot}`);
+    document.getElementById("lcdMetaSub").textContent = `${lcd.hardware_online ? ("Physical I2C LCD @ " + lcd.i2c_addr) : "Virtual Mirror (connect I2C 0x27/0x3F anytime)"} · ${lcd.code_title || ""}`;
+    document.getElementById("lcdToggleBtn").textContent = lcdAuto ? "Pause Auto" : "Auto-Step";
+    setPill("hwLcdPill", lcd.hardware_online ? "ok" : "info", lcd.hardware_online ? ("I2C " + lcd.i2c_addr) : "Virtual");
+  }
+  function toggleLcdPlay() { sendCmd("lcd_playback", { auto_play: !lcdAuto }); }
+  function setLcdPace(val) { sendCmd("lcd_playback", { step_seconds: Number(val) }); showToast(`LCD Pace -> ${val}s / line`); }
+
+  function loadActiveCodeToLcd() {
+    if (!lastTelemetry) return;
+    const lang = document.getElementById("selProgLang").value;
+    const code = (lang === "C++" || lang === "Arduino") ? lastTelemetry.sample_cpp : lastTelemetry.sample_python;
+    sendCmd("lcd_load", { code, prog_lang: lang, title: lastTelemetry.display_name, auto_play: true });
+    showToast(`Sent ${lang} code for ${lastTelemetry.display_name} to LCD!`);
+  }
+
+  // ---- Signal Graph ----
+  function drawSignalGraph() {
+    const cv = document.getElementById("gSignal"); if (!cv) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect();
+    const w = Math.max(260, Math.floor(r.width || 460)), h = Math.max(150, Math.floor(r.height || 165));
+    if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const padL = 36, padR = 10, padT = 12, padB = 16, gw = w - padL - padR, gh = h - padT - padB;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(148,163,184,0.12)"; ctx.fillStyle = "#64748b"; ctx.font = "10px Consolas, monospace";
+    for (let i = 0; i <= 3; i++) {
+      const y = padT + (gh * i) / 3;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      ctx.fillText(Math.round(60 * (1 - i / 3)) + "dB", 2, y + 3);
+    }
+    const drawLine = (arr, mn, mx, color) => {
+      ctx.beginPath();
+      arr.forEach((v, i) => {
+        const x = padL + (i / (arr.length - 1)) * gw;
+        const y = padT + gh - Math.min(1, Math.max(0, (v - mn) / (mx - mn))) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = color; ctx.lineWidth = 2.1; ctx.stroke();
+    };
+    drawLine(hist.snr, 0, 60, "#10b981");
+    drawLine(hist.noise, 0, 220, "#ef4444");
+    drawLine(hist.volt, 0, 5.5, "#38bdf8");
+    ctx.fillStyle = "#94a3b8"; ctx.fillText("Green: SNR(dB) | Blue: Voltage(V) | Red: Noise(mV)", padL + 4, h - 4);
+  }
+
+  function buildSimButtons(states) {
+    document.getElementById("simGrid").innerHTML = (states || []).map(s => `
+      <button class="sim-btn" id="simBtn-${s.state_id}" onclick="sendCmd('simulate', {state: ${s.state_id}, duration: 60})">
+        <span class="st" style="color:${s.state_id === 7 ? '#fca5a5' : '#f8fafc'};">${s.state_id}. ${esc(s.display_name)}</span>
+        <span class="sd">${esc(s.protocol)} &middot; ${esc(s.level)}</span>
+      </button>
+    `).join("");
+  }
+
+  function updateTelemetry(d) {
+    if (!d || !d.state_name) return;
+    lastTelemetry = d;
+    const lat = Number(d.inference_ms || 0).toFixed(4);
+    setPill("latPill", "ok", `Response: ${lat} ms`);
+    setPill("homeRespPill", "info", `Response Time: ${lat} ms`);
+    setPill("protoStatusPill", d.is_alert ? "danger" : "ok", d.is_alert ? "WIRING FAULT" : "SYSTEM READY");
+    setPill("confPill", "info", `Conf: ${((d.confidence || 0) * 100).toFixed(1)}%`);
+
+    document.getElementById("kpiSensor").textContent = d.display_name;
+    document.getElementById("kpiSensorSub").textContent = `${d.protocol} | Conf: ${(d.confidence * 100).toFixed(1)}%`;
+    document.getElementById("kpiSpeed").textContent = `${lat} ms`;
+    document.getElementById("kpiElec").textContent = `${Number(d.voltage_v || 0).toFixed(2)} V`;
+    document.getElementById("kpiElecSub").textContent = `I: ${d.current_ma} mA | Noise: ${d.noise_rms_mv} mV | SNR: ${d.snr_db} dB`;
+
+    document.getElementById("activeInfoTitle").textContent = `${d.display_name} — Engineering Guide`;
+    document.getElementById("activeInfoProto").textContent = `Protocol: ${d.protocol} · Tip: ${d.tip || ""}`;
+    document.getElementById("activePros").textContent = d.pros || "";
+    document.getElementById("activeCons").textContent = d.cons || "";
+    document.getElementById("activeWarn").textContent = d.warnings || "";
+    const lang = document.getElementById("selProgLang").value;
+    document.getElementById("activeCodeBox").textContent = (lang === "C++" || lang === "Arduino") ? (d.sample_cpp || "") : (d.sample_python || "");
+
+    const hw = d.hardware || {};
+    setPill("hwCamPill", hw.camera_online ? "ok" : "info", hw.camera_online ? ("Pi: " + hw.camera_backend) : "Web/Mobile Cam");
+    setPill("hwMicPill", hw.mic_online ? "ok" : "warn", hw.mic_online ? "Mic Ready" : "No Mic");
+    setPill("hwSpkPill", hw.speaker_online ? "ok" : "warn", hw.speaker_online ? "Speaker Ready" : "No Speaker");
+    setPill("homeI2cPill", (hw.i2c_devices && hw.i2c_devices.length) ? "ok" : "violet", "I2C: " + ((hw.i2c_devices && hw.i2c_devices.length) ? hw.i2c_devices.join(", ") : "Virtual / Ready"));
+
+    if (d.lcd) updateLcdUI(d.lcd);
+
+    document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("active"));
+    const sb = document.getElementById("simBtn-" + d.state_id);
+    if (sb) sb.classList.add("active");
+
+    document.getElementById("probBars").innerHTML = Object.entries(d.class_probabilities || {}).map(([k, p]) => `
+      <div class="prob-row">
+        <span style="color:${k === d.state_name ? '#fff' : 'var(--muted)'};font-weight:${k === d.state_name ? 800 : 600};">${esc(k)}</span>
+        <div class="bar-bg"><div class="bar-fg" style="width:${Math.min(100, Math.max(0, p))}%;background:${k === 'FAULT_WIRING_NOISE' ? '#ef4444' : 'linear-gradient(90deg,#0ea5e9,#10b981)'};"></div></div>
+        <strong style="text-align:right;color:${p > 40 ? 'var(--emerald)' : 'var(--muted)'};">${Number(p).toFixed(1)}%</strong>
+      </div>
+    `).join("");
+
+    pushV(hist.snr, d.snr_db); pushV(hist.noise, d.noise_rms_mv); pushV(hist.volt, d.voltage_v);
+    if (document.getElementById("tab-live").classList.contains("active")) drawSignalGraph();
+  }
+
+  function updateVoiceUI(v) {
+    if (!v) return;
+    const map = { LIVE: ["ok", "Voice: LIVE"], STANDBY: ["info", "Voice: Standby"], CONNECTING: ["warn", "Voice: Connecting..."], WAITING_API_KEY: ["warn", "Voice: Set API Key"], OFF: ["", "Voice: OFF"] };
+    const [cls, txt] = map[v.status] || ["warn", "Voice: " + v.status];
+    setPill("voicePill", cls, txt);
+    const mb = document.getElementById("muteBtn");
+    mb.textContent = v.mic_muted ? "Mic Muted" : "Mic Active";
+    mb.className = "btn " + (v.mic_muted ? "btn-danger" : "btn-ok");
+  }
+
+  function appendMsg(role, text, ts) {
+    const f = document.getElementById("chatFeed");
+    const d = document.createElement("div");
+    d.className = "msg " + (role === "user" ? "user" : "assistant");
+    d.innerHTML = `<div class="mm"><span>${role === "user" ? "You" : "SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM Coach"}</span><span>${esc(ts || "")}</span></div><div>${esc(text)}</div>`;
+    f.appendChild(d); f.scrollTop = f.scrollHeight;
+  }
+  function sendChat() {
+    const i = document.getElementById("chatInput"), t = i.value.trim(); if (!t) return;
+    i.value = ""; sendCmd("ask_voice", { text: t });
+  }
+
+  // ---- Gemini Vision Camera (Mobile/Laptop, Pi Camera, File Upload) ----
+  async function startBrowserCamera() {
+    try {
+      const vid = document.getElementById("camVideo");
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+      vid.srcObject = camStream; vid.style.display = "block";
+      document.getElementById("snapBtn").style.display = "inline-flex";
+      document.getElementById("visionStatus").textContent = "Camera live! Point at any electronic sensor and click 'Snap & Identify'.";
+    } catch (e) {
+      document.getElementById("visionStatus").textContent = "Browser camera unavailable (HTTPS needed on remote phone — use 'Upload Image' or 'Pi Camera').";
+    }
+  }
+  async function snapBrowserCamera() {
+    const vid = document.getElementById("camVideo"), cv = document.getElementById("camCanvas");
+    if (!vid.videoWidth) return;
+    cv.width = vid.videoWidth; cv.height = vid.videoHeight;
+    cv.getContext("2d").drawImage(vid, 0, 0);
+    const dataUrl = cv.toDataURL("image/jpeg", 0.88);
+    await analyzeVisionPayload(dataUrl, "mobile_cam.jpg", "browser_camera");
+  }
+  function uploadSensorFile(file) {
+    if (!file) return;
+    const rd = new FileReader();
+    rd.onload = () => analyzeVisionPayload(rd.result, file.name, "upload");
+    rd.readAsDataURL(file);
+  }
+  async function analyzeVisionPayload(dataUrl, filename, source) {
+    document.getElementById("visionStatus").textContent = `Analyzing "${filename}" with Gemini Vision...`;
+    const r = await postJSON("/api/vision/analyze", {
+      image_base64: dataUrl, filename, source,
+      prog_lang: document.getElementById("selProgLang").value, speak_result: true
+    });
+    if (r.ok && r.sensor) {
+      document.getElementById("visionStatus").textContent = `Identified: ${r.sensor.sensor_name} (Saved to memory & loaded on LCD!)`;
+      showSensorDetail(r.sensor);
+    } else {
+      document.getElementById("visionStatus").textContent = "Vision Error: " + (r.error || "Check GEMINI_API_KEY");
+    }
+  }
+  async function capturePiCamera() {
+    document.getElementById("visionStatus").textContent = "Capturing from Raspberry Pi Camera & running Gemini Vision...";
+    const r = await postJSON("/api/camera/capture", { prog_lang: document.getElementById("selProgLang").value });
+    if (r.ok && r.sensor) {
+      document.getElementById("visionStatus").textContent = `Pi Camera Identified: ${r.sensor.sensor_name}!`;
+      showSensorDetail(r.sensor);
+    } else {
+      document.getElementById("visionStatus").textContent = r.error || "Pi Camera not attached.";
+    }
+  }
+  function showSensorDetail(s) {
+    lastVisionSensor = s;
+    document.getElementById("visName").textContent = s.sensor_name;
+    document.getElementById("visMeta").textContent = `${s.category} · ${s.protocol} · ${s.voltage}`;
+    document.getElementById("visLcdBtn").style.display = s.sample_code ? "inline-flex" : "none";
+    document.getElementById("visBody").innerHTML = `
+      ${s.image_file ? `<img src="/uploads/${esc(s.image_file)}" style="max-height:160px;border-radius:10px;margin-bottom:10px;border:1px solid var(--border);" />` : ""}
+      <div style="margin-bottom:8px;"><strong>Pinout:</strong> ${esc(s.pinout || "N/A")}</div>
+      <div style="margin-bottom:8px;"><strong>How it works:</strong> ${esc(s.working_principle || "")}</div>
+      <div class="info-tag tag-pros"><strong>Pros (المميزات):</strong> ${esc(s.pros || "")}</div>
+      <div class="info-tag tag-cons"><strong>Cons (العيوب):</strong> ${esc(s.cons || "")}</div>
+      <div class="info-tag tag-warn"><strong>Safety &amp; Pitfalls (التحذيرات):</strong> ${esc(s.warnings || "")}</div>
+      ${s.sample_code ? `<pre class="code-block">${esc(s.sample_code)}</pre>` : ""}
+    `;
+  }
+  function sendVisionCodeToLcd() {
+    if (!lastVisionSensor || !lastVisionSensor.sample_code) return;
+    sendCmd("lcd_load", { code: lastVisionSensor.sample_code, prog_lang: lastVisionSensor.sample_lang || document.getElementById("selProgLang").value, title: lastVisionSensor.sensor_name, auto_play: true });
+    showToast(`Loaded ${lastVisionSensor.sensor_name} code onto LCD!`);
+  }
+
+  function renderSensorsCatalog() {
+    const q = (document.getElementById("sensorSearch")?.value || "").toLowerCase();
+    const list = (memoryData.learned_sensors || []).filter(s => !q || (s.sensor_name + " " + s.category + " " + s.protocol).toLowerCase().includes(q));
+    document.getElementById("sensorsTableBody").innerHTML = list.map(s => `
+      <tr>
+        <td><strong style="color:var(--cyan);">${esc(s.sensor_name)}</strong></td>
+        <td>${esc(s.category)}</td>
+        <td>${esc(s.protocol)}</td>
+        <td>${esc(s.voltage)}</td>
+        <td>${s.times_studied}x</td>
+        <td style="display:flex;gap:6px;">
+          <button class="btn btn-ghost" style="padding:4px 9px;font-size:0.73rem;" onclick='showSensorDetail(${JSON.stringify(s).replace(/'/g, "&#39;")})'>Inspect</button>
+          <button class="btn btn-cyan" style="padding:4px 9px;font-size:0.73rem;" onclick="askAboutSensor('${esc(s.sensor_name)}')">Ask Coach</button>
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No sensors scanned yet.</td></tr>`;
+  }
+  function askAboutSensor(name) {
+    openTab("live");
+    sendCmd("ask_voice", { text: `Explain the ${name} sensor I learned, its pros, cons, and main wiring warning, then show its starter code on the LCD.` });
+  }
+
+  // ---- Curriculum & Code Logs ----
+  function applyMemory(m) {
+    if (!m) return;
+    memoryData = m;
+    const s = m.stats || {}, curr = m.curriculum || {};
+    document.getElementById("senCountBadge").textContent = s.learned_sensors || 0;
+    setPill("rankPill", "violet", `Rank: ${curr.overall_rank || "A1"} (${curr.overall_pct || 0}%)`);
+    const lang = document.getElementById("selProgLang")?.value || "Python";
+    const li = (curr.languages || {})[lang] || {};
+    document.getElementById("kpiRank").textContent = `${curr.overall_rank || "A1"} (${curr.overall_pct || 0}%)`;
+    document.getElementById("kpiRankSub").textContent = `${lang}: ${li.current_lesson || "Ready"} (${s.learned_sensors || 0} sensors)`;
+    renderSensorsCatalog();
+    renderCurriculumTab();
+  }
+
+  function renderCurriculumTab() {
+    const curr = memoryData.curriculum || {};
+    const langs = curr.languages || {};
+    document.getElementById("langProgressGrid").innerHTML = Object.entries(langs).map(([lang, info]) => `
+      <div class="kpi">
+        <div class="kl">${esc(lang)} Mastery &middot; Rank <strong style="color:var(--cyan);">${esc(info.rank)}</strong></div>
+        <div class="kv" style="color:var(--emerald);">${info.completed} / ${info.total}</div>
+        <div class="bar-bg" style="margin:6px 0;"><div class="bar-fg" style="width:${info.pct}%;"></div></div>
+        <div class="ks">Next: ${esc(info.current_lesson)}</div>
+      </div>
+    `).join("");
+    renderCurriculumLessons();
+
+    document.getElementById("codeLogsBody").innerHTML = (memoryData.code_logs || []).slice(0, 50).map(c => `
+      <tr>
+        <td>${esc((c.created_at || "").replace("T", " ").slice(0, 19))}</td>
+        <td><span class="pill info">${esc(c.prog_lang)}</span></td>
+        <td>${esc(c.lesson_title || c.sensor_name || "Practice")}</td>
+        <td style="font-family:Consolas,monospace;color:#7dd3fc;">${esc((c.code_text || "").split("\n")[0].slice(0, 42))}</td>
+        <td><button class="btn btn-ghost" style="padding:3px 8px;font-size:0.72rem;" onclick="replayCodeLog(${c.id})">Show LCD</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);">No code snippets logged yet.</td></tr>`;
+
+    document.getElementById("memMsgBody").innerHTML = (memoryData.messages || []).slice().reverse().slice(0, 50).map(x => `
+      <tr>
+        <td>${esc((x.created_at || "").replace("T", " "))}</td>
+        <td><span class="pill violet">${esc(x.prog_lang || "Python")}</span></td>
+        <td><span class="pill ${x.role === "user" ? "info" : "ok"}">${esc(x.role)}</span></td>
+        <td>${esc(x.content)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No voice conversations yet.</td></tr>`;
+  }
+
+  function renderCurriculumLessons() {
+    const lang = document.getElementById("currLangPicker")?.value || "Python";
+    document.getElementById("currLangTitle").textContent = `${lang} Curriculum Roadmap`;
+    const li = ((memoryData.curriculum || {}).languages || {})[lang] || { lessons: [] };
+    document.getElementById("currLessonsBody").innerHTML = (li.lessons || []).map(l => `
+      <tr>
+        <td><span class="pill violet">${esc(l.level)}</span></td>
+        <td><strong>${esc(l.title)}</strong><div style="font-size:0.73rem;color:var(--muted);">${esc(l.notes || "")}</div></td>
+        <td>${l.status === "completed" ? '<span class="pill ok">Done</span>' : (l.status === "in_progress" ? '<span class="pill warn">Active</span>' : '<span class="pill">Locked/Next</span>')}</td>
+        <td style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-cyan" style="padding:4px 8px;font-size:0.72rem;" onclick="teachLesson('${esc(lang)}','${esc(l.title)}')">Teach</button>
+          <button class="btn ${l.status === "completed" ? "btn-ghost" : "btn-ok"}" style="padding:4px 8px;font-size:0.72rem;" onclick="markLesson('${esc(l.lesson_id)}','${l.status === "completed" ? "in_progress" : "completed"}')">${l.status === "completed" ? "Undo" : "Done"}</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+  async function markLesson(id, status) {
+    await postJSON("/api/curriculum/update", { lesson_id: id, status });
+    showToast(`Lesson updated -> ${status}`);
+  }
+  function teachLesson(lang, title) {
+    document.getElementById("selProgLang").value = lang;
+    saveProgLang();
+    openTab("live");
+    sendCmd("ask_voice", { text: `Teach me the ${lang} lesson '${title}' slowly step by step, and display a short clean example on the LCD line by line.` });
+  }
+  function replayCodeLog(id) {
+    const item = (memoryData.code_logs || []).find(c => c.id === id);
+    if (!item) return;
+    sendCmd("lcd_load", { code: item.code_text, prog_lang: item.prog_lang, title: item.lesson_title || item.sensor_name, auto_play: true });
+    openTab("live");
+  }
+
+  // ---- Manual Signal Lab ----
+  const syncM = (k, v) => { document.getElementById("l" + k).textContent = v; };
+  function preset(v, c, f, n, d, i, r, t, s) {
+    [["V", v], ["C", c], ["F", f], ["N", n], ["D", d], ["I", i], ["R", r], ["T", t], ["S", s]].forEach(([k, val]) => {
+      document.getElementById("m" + k).value = val; syncM(k, val);
+    });
+  }
+  const getManual = () => ({
+    voltage_v: Number(document.getElementById("mV").value),
+    current_ma: Number(document.getElementById("mC").value),
+    signal_freq_hz: Number(document.getElementById("mF").value),
+    noise_rms_mv: Number(document.getElementById("mN").value),
+    duty_cycle_pct: Number(document.getElementById("mD").value),
+    i2c_pullup_ok: Number(document.getElementById("mI").value),
+    response_time_ms: Number(document.getElementById("mR").value),
+    temp_drift_c: Number(document.getElementById("mT").value),
+    snr_db: Number(document.getElementById("mS").value),
+  });
+  async function manualEval() {
+    const r = await postJSON("/api/command", { action: "manual_eval", ...getManual() });
+    if (r.ok) renderManual(r, false);
+  }
+  async function manualInject() {
+    const r = await postJSON("/api/command", { action: "manual_inject", ...getManual(), duration: 60 });
+    if (r.ok) { renderManual(r.snapshot, true); showToast("Injected LIVE into Studio!"); }
+  }
+  function renderManual(r, isLive) {
+    setPill("manPill", r.is_alert ? "danger" : "ok", `${r.level} · ${Number(r.inference_ms || 0).toFixed(4)} ms`);
+    const top4 = Object.entries(r.class_probabilities || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `<span class="pill info" style="margin:3px;">${esc(k)}: ${v}%</span>`).join("");
+    document.getElementById("manualOut").innerHTML = `
+      <div style="font-size:1.22rem;font-weight:800;color:#fff;margin-bottom:6px;">${esc(r.display_name)} <span style="font-size:0.84rem;color:var(--cyan);">(${(r.confidence * 100).toFixed(1)}% · ${Number(r.inference_ms || 0).toFixed(4)} ms)</span></div>
+      <div style="margin:8px 0;">${isLive ? '<span class="pill warn">LIVE INJECTED</span>' : '<span class="pill info">DRY-RUN</span>'} <span class="pill violet">${esc(r.protocol || "")}</span></div>
+      <div style="margin:8px 0;">${top4}</div>
+      <div class="info-tag tag-pros"><strong>Pros:</strong> ${esc(r.pros || "")}</div>
+      <div class="info-tag tag-warn"><strong>Warning:</strong> ${esc(r.warnings || "")}</div>
+    `;
+  }
+
+  // ---- AI Results & Confusion Matrices ----
+  function renderMatrixTable(id, mat, heat = false) {
+    const el = document.getElementById(id); if (!el) return;
+    if (!mat || !mat.headers || !mat.headers.length) { el.innerHTML = `<div style="padding:16px;color:var(--muted);">Run python3 train_model.py to generate matrices.</div>`; return; }
+    let mx = 1; if (heat) mat.rows.forEach(r => r.slice(1).forEach(v => { const n = Number(v); if (n > mx) mx = n; }));
+    el.innerHTML = `<table><thead><tr>${mat.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${mat.rows.map((r, ri) => `<tr>${r.map((cell, ci) => {
+      if (!heat || ci === 0) return `<td>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`;
+      const n = Number(cell) || 0, a = Math.min(0.85, (n / mx) * 0.8 + (n > 0 ? 0.08 : 0));
+      const bg = (ci - 1 === ri) ? `rgba(16,185,129,${a})` : `rgba(239,68,68,${Math.min(0.55, a)})`;
+      return `<td style="background:${n > 0 ? bg : 'transparent'};text-align:center;font-weight:${n > 0 ? 700 : 400};">${esc(cell)}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  function renderReports() {
+    const r = reportsData || {}, s = r.summary || {}, m8 = s.metrics_8class || {}, mb = s.metrics_binary || {};
+    const accTxt = m8.accuracy ? `${(m8.accuracy * 100).toFixed(2)}%` : "--%";
+    document.getElementById("resAcc").textContent = accTxt;
+    document.getElementById("topAccTag").textContent = accTxt;
+    setPill("homeAccPill", "ok", `8-Class AI Acc: ${accTxt}`);
+    document.getElementById("resTestRows").textContent = s.test_rows ? `Test n=${s.test_rows.toLocaleString()} | Train n=${(s.train_rows || 0).toLocaleString()}` : "Run train_model.py";
+    document.getElementById("resF1").textContent = m8.macro_f1 ? Number(m8.macro_f1).toFixed(4) : "--";
+    document.getElementById("resAuc").textContent = `ROC-AUC: ${m8.macro_roc_auc || "--"} | LogLoss: ${m8.log_loss || "--"}`;
+    document.getElementById("resLatency").textContent = `${s.fast_inference_ms ?? "--"} ms`;
+    document.getElementById("resLatSub").textContent = `P95: ${s.fast_p95_ms ?? "--"} ms (sklearn: ${s.sklearn_inference_ms ?? "--"} ms)`;
+    document.getElementById("resBinAcc").textContent = mb.accuracy ? `${(mb.accuracy * 100).toFixed(2)}%` : "--%";
+    document.getElementById("resBrier").textContent = `Fault F1: ${mb.f1 || "--"} | Brier: ${mb.brier_score || "--"}`;
+    renderMatrixTable("cm8Container", r.cm_8class, true);
+    renderMatrixTable("cm2Container", r.cm_binary, true);
+    renderMatrixTable("crContainer", r.classification_report, false);
+    document.getElementById("reportFilesList").innerHTML = (r.files || []).map(f => `<a class="btn btn-ghost" href="${esc(f.download_url)}">&#11015; ${esc(f.name)} (${f.size_kb} KB)</a>`).join("");
+    document.getElementById("reportsGallery").innerHTML = (r.images || []).map(img => `
+      <div class="img-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:0.86rem;">${esc(img.title)}</strong>
+          <a class="btn btn-cyan" href="${esc(img.download_url)}" style="padding:5px 10px;font-size:0.74rem;">Download PNG</a>
+        </div>
+        <img src="${esc(img.url)}" alt="${esc(img.title)}" onclick="zoomImg('${esc(img.url)}', '${esc(img.title)}')" />
+      </div>
+    `).join("") || `<div style="color:var(--muted);">No charts yet. Run python3 train_model.py.</div>`;
+  }
+  const zoomImg = (u, t) => { document.getElementById("lightboxImg").src = u; document.getElementById("lightboxCap").textContent = t; document.getElementById("lightbox").classList.add("show"); };
+  const downloadExcel = () => { window.location.href = apiBase() + "/api/export/excel"; showToast("Downloading Excel (.xlsx) report..."); };
+  const downloadPdf = () => { window.location.href = apiBase() + "/api/export/pdf"; showToast("Downloading PDF (.pdf) report..."); };
+
+  function switchMode(mode) {
+    ["combined", "sensors", "coding"].forEach(m => document.getElementById("mp-" + m).classList.toggle("active", m === mode));
+    postJSON("/api/config", { mode }); showToast(`Mode -> ${mode.toUpperCase()}`);
+  }
+  function saveProgLang() {
+    const prog_lang = document.getElementById("selProgLang").value;
+    document.getElementById("currLangPicker").value = prog_lang;
+    postJSON("/api/config", { prog_lang });
+    if (lastTelemetry) updateTelemetry(lastTelemetry);
+    if (memoryData) applyMemory(memoryData);
+    showToast(`Active Language -> ${prog_lang}`);
+  }
+  async function saveApiKey() {
+    const k = document.getElementById("apiKeyInput").value.trim(); if (!k) return;
+    await postJSON("/api/config", { api_key: k }); document.getElementById("apiKeyInput").value = ""; showToast("GEMINI_API_KEY saved!");
+  }
+
+  function applyInit(p) {
+    if (!p) return;
+    if (p.network) document.getElementById("netInfo").textContent = `Wi-Fi: http://${p.network.ip}:${p.network.http_port} · Gemini Live · Gemini Vision · Live I2C LCD · Sub-0.3ms Edge AI`;
+    if (p.states) buildSimButtons(p.states);
+    if (p.config) {
+      ["combined", "sensors", "coding"].forEach(m => document.getElementById("mp-" + m).classList.toggle("active", m === p.config.mode));
+      document.getElementById("selProgLang").value = p.config.prog_lang || "Python";
+      document.getElementById("currLangPicker").value = p.config.prog_lang || "Python";
+    }
+    if (p.telemetry) updateTelemetry(p.telemetry);
+    if (p.voice) updateVoiceUI(p.voice);
+    if (p.memory) applyMemory(p.memory);
+    if (p.reports) { reportsData = p.reports; renderReports(); }
+    drawSignalGraph();
+  }
+
+  function connectWS() {
+    clearTimeout(retryTimer);
+    if (ws) { try { ws.close(); } catch (e) {} }
+    if (window.location.protocol === "https:") {
+      setPill("wsPill", "ok", "Cloud Live (HTTPS)");
+      if (!window._cloudPollTimer) {
+        window._cloudPollOnce = () => fetch(apiBase() + "/api/state", { cache: "no-store" }).then(r => r.json()).then(p => {
+          if (!p) return;
+          if (!window._didCloudInit && typeof applyInit === "function") { window._didCloudInit = true; applyInit(p); return; }
+          if (p.aac && typeof renderAAC === "function") renderAAC(p.aac);
+          if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
+          if (p.telemetry && typeof updateTelemetry === "function") updateTelemetry(p.telemetry);
+          if (p.voice && typeof updateVoiceUI === "function") updateVoiceUI(p.voice);
+          if (p.lcd && typeof updateLcdUI === "function") updateLcdUI(p.lcd);
+          if (p.history && typeof applyHistory === "function") applyHistory(p.history);
+          if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
+          if (p.data && typeof applyDashData === "function") applyDashData(p.data);
+        }).catch(() => {});
+        window._cloudPollTimer = setInterval(window._cloudPollOnce, 750);
+      }
+      return;
+    }
+    ws = new WebSocket(`ws://${host}:${wsPort}`);
+    ws.onopen = () => setPill("wsPill", "ok", `Connected (${host})`);
+    ws.onclose = () => { setPill("wsPill", "danger", "Disconnected — Retrying..."); retryTimer = setTimeout(connectWS, 3000); };
+    ws.onmessage = ev => {
+      let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.type === "init") applyInit(m.payload);
+      else if (m.type === "telemetry") { updateTelemetry(m.data); if (m.voice) updateVoiceUI(m.voice); }
+      else if (m.type === "lcd_update") updateLcdUI(m.lcd);
+      else if (m.type === "voice_status") updateVoiceUI(m.voice);
+      else if (m.type === "transcript") appendMsg(m.role, m.text, m.timestamp);
+      else if (m.type === "memory_update") applyMemory(m.memory);
+      else if (m.type === "toast") showToast(m.message);
+      else if (m.type === "command_result" && m.result && m.result.message) showToast(m.result.message);
+    };
+  }
+
+  fetch(apiBase() + "/api/state").then(r => r.json()).then(applyInit).catch(() => {});
+  connectWS();
+  window.addEventListener("resize", drawSignalGraph);
+</script>
+
+<script>
+(function(){
+  if (!window.location.hostname.endsWith("github.io")) return;
+  window._piCloudUrl = "";
+  window.apiBase = () => window._piCloudUrl;
+  async function syncFromGithub() {
+    try {
+      const r = await fetch("./tunnel.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("no tunnel");
+      const j = await r.json();
+      if (!j.url) throw new Error("empty url");
+      window._piCloudUrl = j.url.replace(/\/$/, "");
+      const st = await fetch(window._piCloudUrl + "/api/state", { cache: "no-store" });
+      if (!st.ok) throw new Error("pi offline");
+      const p = await st.json();
+      if (typeof setPill === "function") setPill("wsPill", "ok", "Raspberry Pi Online (Cloud)");
+      if (!window._ghInitDone && typeof applyInit === "function") { window._ghInitDone = true; applyInit(p); }
+      else {
+        if (p.aac && typeof renderAAC === "function") renderAAC(p.aac);
+        if (p.sensors && typeof updateSensorsUI === "function") updateSensorsUI(p.sensors);
+        if (p.telemetry && typeof updateTelemetry === "function") updateTelemetry(p.telemetry);
+        if (p.voice && typeof updateVoiceUI === "function") updateVoiceUI(p.voice);
+        if (p.lcd && typeof updateLcdUI === "function") updateLcdUI(p.lcd);
+        if (p.history && typeof applyHistory === "function") applyHistory(p.history);
+        if (p.memory && typeof applyMemory === "function") applyMemory(p.memory);
+        if (p.data && typeof applyDashData === "function") applyDashData(p.data);
+      }
+    } catch (e) {
+      if (typeof setPill === "function") setPill("wsPill", "danger", "Raspberry Pi Offline — Waiting...");
+    }
+  }
+  setInterval(syncFromGithub, 2000);
+  window.addEventListener("load", syncFromGithub);
+})();
+</script>
+
+</body>
+</html>

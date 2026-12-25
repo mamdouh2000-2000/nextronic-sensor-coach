@@ -1,0 +1,48 @@
+{
+  "model_type": "RandomForestClassifier (64 trees, max_depth=10) + Compiled Fast-Forest Bytecode",
+  "features": [
+    "voltage_v",
+    "current_ma",
+    "signal_freq_hz",
+    "noise_rms_mv",
+    "duty_cycle_pct",
+    "i2c_pullup_ok",
+    "response_time_ms",
+    "temp_drift_c",
+    "snr_db"
+  ],
+  "train_rows": 96000,
+  "test_rows": 24000,
+  "fast_inference_ms": 0.1227,
+  "fast_p95_ms": 0.1239,
+  "sklearn_inference_ms": 86.937,
+  "metrics_8class": {
+    "accuracy": 0.99992,
+    "macro_f1": 0.99992,
+    "weighted_f1": 0.99992,
+    "macro_precision": 0.99992,
+    "macro_recall": 0.99992,
+    "macro_roc_auc": 1.0,
+    "log_loss": 0.00221
+  },
+  "metrics_binary": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "macro_f1": 1.0,
+    "brier_score": 3e-05
+  },
+  "feature_importances": {
+    "voltage_v": 0.14522,
+    "current_ma": 0.2568,
+    "signal_freq_hz": 0.14688,
+    "noise_rms_mv": 0.06964,
+    "duty_cycle_pct": 0.06431,
+    "i2c_pullup_ok": 0.0148,
+    "response_time_ms": 0.12648,
+    "temp_drift_c": 0.10936,
+    "snr_db": 0.06651
+  },
+  "runtime_seconds": 93.3
+}

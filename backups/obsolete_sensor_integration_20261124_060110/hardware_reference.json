@@ -1,0 +1,58 @@
+{
+  "reference_version": 1,
+  "notes": [
+    "This file is a teaching reference, not proof that any device is currently connected.",
+    "Exact pinout and voltage must be checked against the specific module markings and documentation.",
+    "Raspberry Pi GPIO uses 3.3V logic and the Pi has no native analog input."
+  ],
+  "known_project_hardware": [
+    {
+      "name": "ADS1115-compatible ADC",
+      "interface": "I2C",
+      "common_addresses": ["0x48", "0x49", "0x4A", "0x4B"],
+      "purpose": "Four-channel 16-bit ADC family commonly used to read analog sensor outputs.",
+      "project_usage": "GSR analog output is sampled on A0 and stored as raw voltage and relative baseline change.",
+      "limits": "An I2C response does not uniquely identify the chip. Check the chip marking. ADC input voltage must remain within its supply-related absolute maximum ratings."
+    },
+    {
+      "name": "MPU6050 / MPU6500-compatible module",
+      "interface": "I2C",
+      "common_addresses": ["0x68", "0x69"],
+      "purpose": "Accelerometer and gyroscope measurements for motion and orientation analysis.",
+      "project_usage": "MPU-A and MPU-B are independently calibrated and logged by the existing hand-coach engine.",
+      "limits": "The exact breakout-board supply range and logic-level arrangement depend on the board, not just the sensor chip."
+    },
+    {
+      "name": "MAX30102",
+      "interface": "I2C",
+      "common_addresses": ["0x57"],
+      "purpose": "Red/infrared optical sensing.",
+      "project_usage": "The existing hand-coach engine records optical samples and an explicitly experimental pulse estimate when signal quality permits.",
+      "limits": "Raw red/IR counts are not BPM and are not medical measurements."
+    },
+    {
+      "name": "PCF8574-compatible LCD backpack",
+      "interface": "I2C",
+      "common_addresses": ["0x27", "0x3F"],
+      "purpose": "I2C expander used by many character LCD modules.",
+      "project_usage": "Shows saved code in slow pages; spoken commands can move or repeat pages.",
+      "limits": "Address alone does not confirm the display size or exact backpack wiring."
+    },
+    {
+      "name": "Generic GSR module",
+      "interface": "Analog output through an ADC",
+      "common_addresses": [],
+      "purpose": "Provides an electrical signal related to skin conductance/resistance through its specific circuit.",
+      "project_usage": "The current implementation stores ADS1115 A0 voltage and relative baseline change only.",
+      "limits": "Do not convert to resistance/conductance without the exact module circuit and calibration. Do not infer stress, confidence, or emotion."
+    },
+    {
+      "name": "Raspberry Pi camera (CSI or supported USB camera)",
+      "interface": "CSI or USB",
+      "common_addresses": [],
+      "purpose": "Captures component photographs for CodeCraft Vision inspection.",
+      "project_usage": "Uses rpicam-still/libcamera-still when available.",
+      "limits": "Photo analysis describes only visible evidence; unreadable labels and uncertain pins remain unknown."
+    }
+  ]
+}

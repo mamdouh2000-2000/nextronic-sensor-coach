@@ -1,0 +1,10 @@
+{
+  "project_title": "Fade LED",
+  "language": "Arduino C++",
+  "filename": "fade_led_20261128_010457.ino",
+  "created_at": "2026-11-28T01:04:57",
+  "summary": "An Arduino program to fade an LED brightness up and down using PWM.",
+  "code_file": "/home/admin/nextronic-sensor-coding-coach/generated_projects/fade_led_20261128_010457.ino",
+  "code": "int ledPin = 9;\nint brightness = 0;\nint fadeAmount = 5;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  analogWrite(ledPin, brightness);\n  brightness = brightness + fadeAmount;\n\n  if (brightness <= 0 || brightness >= 255) {\n    fadeAmount = -fadeAmount;\n  }\n  delay(30);\n}",
+  "executed": false
+}

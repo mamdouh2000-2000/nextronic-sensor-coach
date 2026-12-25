@@ -1,0 +1,36 @@
+=== SMART MULTIMODAL ELECTRONICS TUTORING SYSTEM SENSOR & CODING COACH — 8-CLASS SENSOR DIAGNOSTICS REPORT ===
+Train Rows           : 96,000
+Held-Out Test Rows   : 24,000
+8-Class Accuracy     : 0.9999 (99.99%)
+Macro F1             : 0.9999
+Weighted F1          : 0.9999
+Macro ROC-AUC        : 1.0000
+Test Log-Loss        : 0.00221
+Binary Fault Acc     : 1.0000 (100.00%) | Brier: 0.00003
+Fast-Forest Latency  : 0.1227 ms/sample (p95=0.1239 ms vs sklearn 86.937 ms)
+
+--- 8-Class Classification Report ---
+                      precision    recall  f1-score   support
+
+ DHT22_TEMP_HUMIDITY     1.0000    1.0000    1.0000      3000
+  HC_SR04_ULTRASONIC     1.0000    1.0000    1.0000      3000
+     MPU6050_IMU_I2C     0.9993    1.0000    0.9997      3000
+MAX30102_OPTICAL_PPG     1.0000    0.9993    0.9997      3000
+    MQ135_GAS_ANALOG     1.0000    1.0000    1.0000      3000
+  PIR_MOTION_DIGITAL     1.0000    1.0000    1.0000      3000
+  SERVO_PWM_ACTUATOR     1.0000    1.0000    1.0000      3000
+  FAULT_WIRING_NOISE     1.0000    1.0000    1.0000      3000
+
+            accuracy                         0.9999     24000
+           macro avg     0.9999    0.9999    0.9999     24000
+        weighted avg     0.9999    0.9999    0.9999     24000
+
+--- Binary Fault Detection Report ---
+              precision    recall  f1-score   support
+
+     HEALTHY     1.0000    1.0000    1.0000     21000
+       FAULT     1.0000    1.0000    1.0000      3000
+
+    accuracy                         1.0000     24000
+   macro avg     1.0000    1.0000    1.0000     24000
+weighted avg     1.0000    1.0000    1.0000     24000

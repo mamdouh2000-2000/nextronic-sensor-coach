@@ -1,0 +1,10 @@
+{
+  "project_title": "Blink LED",
+  "language": "Arduino C++",
+  "filename": "blink_20261128_002816_20261128_010414.ino",
+  "created_at": "2026-11-28T01:04:14",
+  "summary": "A simple Arduino program to blink the built-in LED on and off every second.",
+  "code_file": "/home/admin/nextronic-sensor-coding-coach/generated_projects/blink_20261128_002816_20261128_010414.ino",
+  "code": "void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(1000);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(1000);\n}",
+  "executed": false
+}
